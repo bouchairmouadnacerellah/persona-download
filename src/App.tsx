@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { LOGO_ICON, OFFICIAL_URL, SUPPORT_EMAIL } from './config'
+import { LOGO_ICON, OFFICIAL_URL, SUPPORT_EMAIL, isQrSafe } from './config'
 import { LANGS, detectLang, dict, saveLang } from './i18n'
 import type { Lang } from './i18n'
 import { Aurora } from './components/Aurora'
@@ -7,6 +7,7 @@ import { BlurText } from './components/BlurText'
 import { Faq } from './components/Faq'
 import { Icon } from './components/Icon'
 import { QrCard } from './components/QrCard'
+import { QRCodeSVG } from 'qrcode.react'
 
 const NAV = ['home', 'about', 'features', 'download', 'help'] as const
 
@@ -61,10 +62,13 @@ export default function App() {
           </nav>
           <div className="hidden items-center gap-3 lg:flex">
             {langButtons}
-            <a href="#install" className="inline-flex items-center gap-2 rounded-xl bg-violet px-4 py-2 font-semibold text-ink hover:bg-white">
+            <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-violet px-4 py-2 font-semibold text-ink hover:bg-white">
               <Icon name="download" size={18} />{t.cta.download}
             </a>
           </div>
+          <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-violet px-3 py-2 text-sm font-semibold text-ink hover:bg-white lg:hidden">
+            <Icon name="download" size={17} />{t.cta.download}
+          </a>
           <button type="button" className="rounded-lg p-2 text-mist lg:hidden" aria-expanded={menu} aria-controls="mobile-menu"
             aria-label={menu ? t.ui.closeMenu : t.ui.openMenu} onClick={() => setMenu(!menu)}>
             <Icon name={menu ? 'x' : 'menu'} size={24} />
@@ -77,7 +81,7 @@ export default function App() {
             </nav>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               {langButtons}
-              <a href="#install" onClick={() => setMenu(false)} className="inline-flex items-center gap-2 rounded-xl bg-violet px-4 py-2 font-semibold text-ink">
+              <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer" onClick={() => setMenu(false)} className="inline-flex items-center gap-2 rounded-xl bg-violet px-4 py-2 font-semibold text-ink">
                 <Icon name="download" size={18} />{t.cta.download}
               </a>
             </div>
@@ -98,7 +102,7 @@ export default function App() {
               </h1>
               <p className="mt-6 max-w-xl text-lg text-dim">{t.hero.desc}</p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <a href="#install" className="inline-flex items-center gap-2 rounded-xl bg-violet px-6 py-3.5 text-lg font-semibold text-ink hover:bg-white">
+                <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-violet px-6 py-3.5 text-lg font-semibold text-ink shadow-lg shadow-violet/20 transition-transform hover:-translate-y-0.5 hover:bg-white">
                   <Icon name="download" />{t.cta.install}
                 </a>
                 <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer"
@@ -107,10 +111,19 @@ export default function App() {
                 </a>
               </div>
             </div>
-            <div className="relative mx-auto aspect-square w-full max-w-sm" aria-hidden="true">
-              <div className="orbit"><b /></div>
-              <div className="orbit o2"><b /></div>
-              <img src={LOGO_ICON} alt="" className="absolute inset-[4.2rem] h-[calc(100%-8.4rem)] w-[calc(100%-8.4rem)] rounded-[2rem] object-cover shadow-[0_0_80px_-8px_rgba(139,108,240,.7)]" />
+            <div className="relative mx-auto w-full max-w-sm">
+              <div className="absolute -inset-8 rounded-full bg-violet/10 blur-3xl" aria-hidden="true" />
+              <div className="relative rounded-3xl border border-line bg-panel/90 p-5 shadow-2xl backdrop-blur sm:p-6">
+                <div className="flex items-center gap-3">
+                  <img src={LOGO_ICON} alt="PERSONA" width={48} height={48} className="h-12 w-12 rounded-xl" />
+                  <div><p className="font-display text-xl text-white">PERSONA</p><p className="text-sm text-dim">{t.hero.badge}</p></div>
+                </div>
+                <div className="mx-auto mt-5 w-fit rounded-2xl bg-white p-3 shadow-[0_0_45px_-16px_rgba(139,108,240,.8)]">
+                  {isQrSafe(OFFICIAL_URL) ? <QRCodeSVG value={OFFICIAL_URL} size={172} level="M" title={t.qr.title} /> : <span className="text-sm text-neutral-700">{t.qr.unavailable}</span>}
+                </div>
+                <p className="mt-4 text-center text-sm text-mist">{t.qr.instruction}</p>
+                <p className="mt-1 text-center text-xs text-dim">{t.hero.installHint}</p>
+              </div>
             </div>
           </div>
         </section>
@@ -147,7 +160,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="download" className="relative mx-auto max-w-6xl px-5 py-20">
+        <section id="download" className="relative mx-auto max-w-6xl px-5 py-12">
           <QrCard t={t.qr} />
         </section>
 
