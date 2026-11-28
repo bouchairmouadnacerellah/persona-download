@@ -61,7 +61,7 @@ export default function App() {
           </nav>
           <div className="hidden items-center gap-3 lg:flex">
             {langButtons}
-            <a href="#install" className="inline-flex items-center gap-2 rounded-xl bg-violet px-4 py-2 font-semibold text-ink hover:bg-white">
+            <a href="/downloads/persona.apk" download="PERSONA.apk" className="inline-flex items-center gap-2 min-h-11 justify-center rounded-xl bg-violet px-5 py-2.5 font-semibold text-ink hover:bg-white">
               <Icon name="download" size={18} />{t.cta.download}
             </a>
           </div>
@@ -77,7 +77,7 @@ export default function App() {
             </nav>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               {langButtons}
-              <a href="#install" onClick={() => setMenu(false)} className="inline-flex items-center gap-2 rounded-xl bg-violet px-4 py-2 font-semibold text-ink">
+              <a href="/downloads/persona.apk" download="PERSONA.apk" onClick={() => setMenu(false)} className="inline-flex items-center gap-2 min-h-12 justify-center rounded-xl bg-violet px-5 py-3 font-semibold text-ink">
                 <Icon name="download" size={18} />{t.cta.download}
               </a>
             </div>
@@ -98,11 +98,11 @@ export default function App() {
               </h1>
               <p className="mt-6 max-w-xl text-lg text-dim">{t.hero.desc}</p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <a href="#install" className="inline-flex items-center gap-2 rounded-xl bg-violet px-6 py-3.5 text-lg font-semibold text-ink hover:bg-white">
+                <a href="/downloads/persona.apk" download="PERSONA.apk" className="inline-flex items-center gap-2 min-h-12 w-full justify-center rounded-xl bg-violet px-6 py-3.5 text-lg font-semibold text-ink hover:bg-white sm:w-auto">
                   <Icon name="download" />{t.cta.install}
                 </a>
                 <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-line px-6 py-3.5 text-lg font-semibold text-mist hover:border-violet">
+                  className="inline-flex items-center gap-2 min-h-12 w-full justify-center rounded-xl border border-line px-6 py-3.5 text-lg font-semibold text-mist hover:border-violet sm:w-auto">
                   {t.cta.visit}<Icon name="external" size={18} />
                 </a>
               </div>
@@ -174,7 +174,7 @@ export default function App() {
               <p dir="ltr" className="mt-2 text-start text-mint">{OFFICIAL_URL}</p>
             </div>
             <a href={OFFICIAL_URL} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-violet px-6 py-3.5 text-lg font-semibold text-ink hover:bg-white">
+              className="inline-flex items-center gap-2 min-h-12 w-full justify-center rounded-xl bg-violet px-6 py-3.5 text-lg font-semibold text-ink hover:bg-white sm:w-auto">
               {t.cta.visit}<Icon name="external" size={18} />
             </a>
           </div>
@@ -216,3 +216,4 @@ export default function App() {
     </>
   )
 }
+
