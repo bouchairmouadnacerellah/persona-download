@@ -26,7 +26,7 @@ export type Dict = {
   skip: string
   nav: { home: string; about: string; features: string; download: string; help: string }
   cta: { download: string; install: string; visit: string }
-  hero: { badge: string; title: string; desc: string }
+  hero: { badge: string; title: string; desc: string; installHint: string }
   about: { title: string; intro: string; blocks: { h: string; p: string }[] }
   features: { title: string; intro: string; items: { icon: string; t: string; d: string }[] }
   qr: { title: string; instruction: string; open: string; copy: string; copied: string; hint: string; unavailable: string }
@@ -43,11 +43,12 @@ export const dict: Record<Lang, Dict> = {
     meta: { title: 'PERSONA - About and installation', desc: 'Discover PERSONA, a psychology platform in Arabic, French and English, and install it on your phone or computer.' },
     skip: 'Skip to content',
     nav: { home: 'Home', about: 'About', features: 'Features', download: 'Download', help: 'Help' },
-    cta: { download: 'Download app', install: 'Install PERSONA', visit: 'Visit official website' },
+    cta: { download: 'Download PERSONA', install: 'Download PERSONA', visit: 'Visit official website' },
     hero: {
       badge: 'Available as a Progressive Web App',
       title: 'Understand yourself, one small step at a time.',
       desc: 'PERSONA is a psychology platform in Arabic, French and English. Follow lessons, talk with an AI companion, join a community and see your own progress.',
+      installHint: 'Scan to open the official app, then install it from your browser.',
     },
     about: {
       title: 'What is PERSONA?',
@@ -106,11 +107,12 @@ export const dict: Record<Lang, Dict> = {
     meta: { title: 'PERSONA - Presentation et installation', desc: 'Decouvrez PERSONA, une plateforme de psychologie en arabe, francais et anglais, et installez-la sur votre telephone ou votre ordinateur.' },
     skip: 'Aller au contenu',
     nav: { home: 'Accueil', about: 'A propos', features: 'Fonctionnalités', download: 'Télécharger', help: 'Aide' },
-    cta: { download: "Télécharger l'app", install: 'Installer PERSONA', visit: 'Visiter le site officiel' },
+    cta: { download: 'Télécharger PERSONA', install: 'Télécharger PERSONA', visit: 'Visiter le site officiel' },
     hero: {
       badge: 'Disponible en application web progressive',
       title: 'Mieux vous comprendre, un petit pas à la fois.',
       desc: "PERSONA est une plateforme de psychologie en arabe, français et anglais. Suivez des leçons, échangez avec un compagnon IA, rejoignez une communauté et visualisez votre progression.",
+      installHint: "Scannez pour ouvrir l'application officielle, puis installez-la depuis votre navigateur.",
     },
     about: {
       title: "Qu'est-ce que PERSONA ?",
@@ -169,11 +171,12 @@ export const dict: Record<Lang, Dict> = {
     meta: { title: 'PERSONA - تعريف وتثبيت', desc: 'اكتشف PERSONA، منصة علم النفس بالعربية والفرنسية والإنجليزية، وثبّتها على هاتفك أو حاسوبك.' },
     skip: 'انتقل إلى المحتوى',
     nav: { home: 'الرئيسية', about: 'عن المنصة', features: 'المزايا', download: 'التحميل', help: 'المساعدة' },
-    cta: { download: 'حمّل التطبيق', install: 'ثبّت PERSONA', visit: 'زيارة الموقع الرسمي' },
+    cta: { download: 'حمّل PERSONA', install: 'حمّل PERSONA', visit: 'زيارة الموقع الرسمي' },
     hero: {
       badge: 'متوفر كتطبيق ويب تقدمي',
       title: 'افهم نفسك، خطوة صغيرة بعد خطوة.',
       desc: 'PERSONA منصة لعلم النفس بالعربية والفرنسية والإنجليزية. تابع الدروس، وتحدث مع مرافق ذكي، وانضم إلى مجتمع، وشاهد تقدمك الخاص.',
+      installHint: 'امسح الرمز لفتح التطبيق الرسمي، ثم ثبّته من متصفحك.',
     },
     about: {
       title: 'ما هي PERSONA؟',
