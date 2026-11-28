@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0d0b16;
+  --color-panel: #171327;
+  --color-line: #2b2446;
+  --color-violet: #8b6cf0;
+  --color-violet-deep: #5b3fc4;
+  --color-mint: #6fe3b5;
+  --color-mist: #ece9f7;
+  --color-dim: #b3acd0;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html[dir="rtl"] body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif; }
+html[dir="rtl"] .font-display { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif; font-weight: 700; letter-spacing: 0; }
+body { margin: 0; background: var(--color-ink); color: var(--color-mist); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+
+:focus-visible { outline: 2px solid var(--color-mint); outline-offset: 3px; border-radius: 6px; }
+
+.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; display: block; width: 46rem; height: 46rem; border-radius: 9999px; filter: blur(90px); opacity: .5; }
+.aurora i:nth-child(1) { background: var(--color-violet-deep); top: -18rem; inset-inline-start: -10rem; animation: drift1 22s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { background: #1d6b63; width: 34rem; height: 34rem; top: 6rem; inset-inline-end: -12rem; opacity: .35; animation: drift2 26s ease-in-out infinite alternate; }
+.aurora i:nth-child(3) { background: #3a2a7a; width: 30rem; height: 30rem; bottom: -14rem; inset-inline-start: 30%; opacity: .45; animation: drift1 30s ease-in-out infinite alternate-reverse; }
+@keyframes drift1 { to { transform: translate(6rem, 4rem) scale(1.12); } }
+@keyframes drift2 { to { transform: translate(-5rem, 5rem) scale(.9); } }
+
+.orbit { position: absolute; inset: 0; border-radius: 9999px; border: 1px solid var(--color-line); animation: spin 28s linear infinite; }
+.orbit.o2 { inset: 2.2rem; animation-duration: 18s; animation-direction: reverse; border-style: dashed; }
+.orbit b { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 9999px; background: var(--color-mint); box-shadow: 0 0 14px var(--color-mint); }
+.orbit.o2 b { background: var(--color-violet); box-shadow: 0 0 14px var(--color-violet); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora i, .orbit { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
