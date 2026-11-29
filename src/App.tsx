@@ -66,9 +66,6 @@ export default function App() {
               <Icon name="download" size={18} />{t.cta.download}
             </a>
           </div>
-          <a href="/downloads/persona.apk" download="PERSONA.apk" className="inline-flex items-center gap-2 rounded-xl bg-violet px-3 py-2 text-sm font-semibold text-ink hover:bg-white lg:hidden">
-            <Icon name="download" size={17} />{t.cta.download}
-          </a>
           <button type="button" className="rounded-lg p-2 text-mist lg:hidden" aria-expanded={menu} aria-controls="mobile-menu"
             aria-label={menu ? t.ui.closeMenu : t.ui.openMenu} onClick={() => setMenu(!menu)}>
             <Icon name={menu ? 'x' : 'menu'} size={24} />
