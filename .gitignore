@@ -13,3 +13,5 @@ Thumbs.db
 # Local backups and TypeScript cache
 _backup_*/
 *.tsbuildinfo
+.vercel
+.env*
